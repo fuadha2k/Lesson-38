@@ -1,0 +1,30 @@
+from tkinter import * 
+root=Tk()
+root.geometry("500x500")
+root.title("My First GUI")
+frame=Frame(root,bg="blue",borderwidth=6,relief=SUNKEN,width=400,height=400)
+frame.place(x=20,y=0)
+frame.pack_propagate=False
+Label1=Label(frame,text="full name",fg="white",bg="blue")
+lbl2=Label(frame,text="email",fg="white",bg="blue")
+lbl3=Label(frame,text="password",fg="white",bg="blue")
+name_entry=Entry(frame)
+email_entry=Entry(frame)
+password_entry=Entry(frame,show ="*")
+def display():
+    name=name_entry.get()
+    greet="Hello "+name
+    message="Congratulations "+name+" you have successfully registered"
+    textbox.insert(END,greet)
+    textbox.insert(END,message)
+textbox=Text(frame,height=5,width=50,bg="light blue",fg="black")
+btn=Button(frame,text="submit",command=display)
+Label1.place(x=20,y=20)
+name_entry.place(x=20,y=40)
+lbl2.place(x=20,y=60)
+email_entry.place(x=20,y=80)
+lbl3.place(x=20,y=100)
+password_entry.place(x=20,y=120)
+btn.place(x=20,y=150)
+textbox.place(x=20,y=200)
+root.mainloop()
